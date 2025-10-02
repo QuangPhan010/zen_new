@@ -3,13 +3,11 @@ from .models import Team, Comment, Post
 from django.utils import timezone
 
 class TeamMemberForm(forms.ModelForm):
-    # Form cho TeamMember
     class Meta:
         model = Team
         fields = '__all__' 
 
 class CommentForm(forms.ModelForm):
-    # Form cho Comment
     class Meta:
         model = Comment
         fields = ('image', 'author', 'body',)
@@ -25,7 +23,6 @@ class PostForm(forms.ModelForm):
         model = Post
         fields = ('title', 'image', 'content', 'author', 'published_date',)
         widgets = {
-            # ... (Giữ nguyên các Widgets khác)
             'published_date': forms.DateTimeInput(
                 attrs={
                     'type': 'datetime-local', 
@@ -37,7 +34,6 @@ class PostForm(forms.ModelForm):
             ),
         }
     
-    # BỔ SUNG: Hàm clean để đảm bảo giá trị mặc định nếu người dùng không nhập
     def clean_published_date(self):
         published_date = self.cleaned_data.get('published_date')
         if published_date is None:
